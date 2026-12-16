@@ -92,3 +92,49 @@ if (contactForm) {
         }
     });
 }
+
+// Mobile menu
+const menuBtn = document.getElementById('menuBtn');
+const navMenu = document.querySelector('.nav-menu');
+menuBtn.addEventListener('click', () => {
+    menuBtn.setAttribute('aria-expanded', navMenu.classList.toggle('open'));
+});
+navMenu.addEventListener('click', () => {
+    navMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+});
+
+// Scroll reveal & entrance animations
+const revealTargets = document.querySelectorAll(
+    '.sec-head, .about-header, .about-image, .about-content, .xp-grid > div, #skills .grid > div, #skills h3, #skills .mt-20, #projects .group, #contact .rounded-3xl, footer .grid > div'
+);
+if (revealTargets.length) {
+    document.documentElement.classList.add('js');
+    revealTargets.forEach((el, i) => {
+        el.classList.add('reveal');
+        el.style.transitionDelay = `${(i % 4) * 90}ms`;
+    });
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    revealTargets.forEach(el => revealObserver.observe(el));
+}
+
+// Grow skill bars when the skills box is visible
+const skillsSection = document.getElementById('skills');
+if (skillsSection) {
+    const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                skillsSection.classList.add('skills-in');
+                skillObserver.disconnect();
+            }
+        });
+    }, { threshold: 0.2 });
+    skillObserver.observe(skillsSection);
+}
